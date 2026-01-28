@@ -1,6 +1,7 @@
 import { create } from "zustand";
+import axios from "axios";
 
-const useAuthStore = create((set) => ({
+const useAuthStore = create((set, get) => ({
   loggedIn: false,
   username: "",
   token: "",
@@ -43,6 +44,33 @@ const useAuthStore = create((set) => ({
     localStorage.removeItem("userId");
 
     set({ loggedIn: false, username: "", userId: "", token: "" });
+  },
+
+  checkToken: async () => {
+    const token = get().token;
+    console.log("token", token);
+    if (!token) {
+      console.log("issue 1");
+      get().logout();
+      return false;
+    }
+    try {
+      const response = await axios.get("/api/login", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.data.success) {
+        console.log("issue 2");
+        get().logout();
+        return false;
+      }
+    } catch (error) {
+      console.log("issue 3", error);
+      get().logout();
+      return false;
+    }
   },
 }));
 

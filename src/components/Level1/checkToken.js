@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import axios from "axios";
-import NotLoggedIn from "@/app/notLoggedIn";
+import NotLoggedIn from "@/components/Level2/notLoggedIn";
 import useAuthStore from "@/store/useAuthStore";
 
 const CheckToken = (props) => {
